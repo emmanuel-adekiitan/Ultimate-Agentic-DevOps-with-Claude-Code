@@ -1,0 +1,16 @@
+# Terraform State and Locks
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+*.tfvars.json
+.terraform.lock.hcl
+
+# MacOS System Files
+.DS_Store
+
+# Claude Code Logs (Keep the hooks, ignore the logs)
+.claude/deploy.log
+
+# Sensitive environment files
+.env
