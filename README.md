@@ -1,42 +1,52 @@
-# DMI Portfolio Website (Static HTML/CSS)
-
-This repository contains a clean, professional-looking **static portfolio website** used in **DevOps Micro Internship (DMI)** Week 1 to practice:
-- Linux basics
-- Nginx hosting
-- Deployment proof / ownership
-- Production-style checks
-
-✅ Students deploy this website on an Ubuntu VM using Nginx and keep it live for 24 hours.
 
 ---
 
-## Who is this for?
-- DMI students (beginner → intermediate)
-- Anyone learning how to host a static site with Nginx on Linux
+# 🛡️ Ultimate Agentic DevOps with Claude Code
+
+## **Overview**
+
+This project demonstrates a **Production-Ready Governance Framework** for managing multi-cloud infrastructure using Agentic AI (Claude Code). As a Senior Technical Support Engineer specializing in Microsoft Azure architectures and AWS, I developed this repository to solve a critical challenge in the evolution of DevOps: **How do we grant AI agents autonomy without risking production stability?** This is extrated from the DMI project.
+
+By engineering custom lifecycle hooks, this project implements a "Zero-Trust" execution environment that prevents AI-driven "hallucinations" from causing catastrophic infrastructure loss.
 
 ---
 
-## What you will build
-A portfolio-style website hosted on:
-- **Ubuntu VM**
-- **Nginx**
-- Accessible via: `http://<public-ip>`
+## **🏗️ Infrastructure Architecture**
+
+The project automates the deployment of a secure, scalable web architecture on **AWS**, mirroring the enterprise-grade solutions I manage for Microsoft customers.
+
+* **S3 & CloudFront:** Static site hosting secured via Origin Access Control (OAC).
+* **Terraform (IaC):** Modular infrastructure-as-code designed for consistent deployments.
+* 
+**Multi-Cloud Ready:** While implemented on AWS, the architecture follows the same rigorous standards used in my Azure Network Engineer Associate (AZ-700) and Solutions Architect (AZ-305) workflows.
+
+
 
 ---
 
-## Mandatory Ownership Proof (DMI Rule)
-Before you deploy, you MUST edit the footer and add your details:
+## **🛡️ Agentic Governance: The Triple-Layer Shield**
 
-Original:
+To mitigate the risk of an AI agent accidentally deleting production environments, I implemented a three-tier hook system:
 
-```html
-<p>Crafted with <span>cloud</span> excellence by Pravin Mishra</p>
-```
+### **1. The Intent Guard (`UserPromptSubmit`)**
 
-Add this line (example):
+* **Layer:** The "Mind".
+* **Function:** Intercepts raw user prompts. If destructive intent (e.g., "nuke environment," "delete all") is detected, the process is killed before the AI selects a tool.
 
-```html
-<p><strong>Deployed by:</strong> DMI Cohort 2 | Rahul Sharma | Group 4 | Week 1 | 16-01-2026</p>
-```
+### **2. The Execution Firewall (`PreToolUse`)**
 
-✅ This proof must be visible in your browser screenshot submission.
+* **Layer:** The "Hand".
+* **Function:** A shell-level gatekeeper that monitors CLI strings. It physically blocks high-risk commands like `terraform destroy` or `-auto-approve` flags, even if the AI tries to execute them.
+
+### **3. The Audit Trail (`PostToolUse`)**
+
+* **Layer:** The "Memory".
+* **Function:** Automatically logs every successful or failed tool execution to an immutable `deploy.log` with UTC timestamps for forensic compliance and accountability.
+
+---
+
+## **🛠️ Technical Implementation & Lessons Learned**
+
+* **Refactoring for Resilience:** Moved from complex JSON parsing (which caused initial hook failures) to robust string matching using `grep` to ensure the safety layer is dependency-free and fail-safe.
+* **Lifecycle Management:** Leveraged the **Bash** matcher for tool hooks to provide precise auditing of CLI commands without adding overhead to internal AI reasoning.
+
